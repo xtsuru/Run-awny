@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Hide and Seek</title>
+    <link rel="stylesheet" href="style.css">
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+            }
+        }
+    </script>
+</head>
+<body>
+    <div id="ui-container">
+        <div id="loading-screen">
+            <h1>로딩 중...</h1>
+            <div class="progress-bar"><div id="progress"></div></div>
+        </div>
+        <div id="selection-screen" class="hidden">
+            <div id="selection-container">
+                <div id="preview-section">
+                    <h1>캐릭터 선택</h1>
+                    <div id="preview-canvas-container">
+                        <!-- 3D Preview will be here -->
+                    </div>
+                    <div class="input-group">
+                        <input type="text" id="nickname" placeholder="닉네임 입력" maxlength="10">
+                    </div>
+                    <button id="start-btn" disabled>게임 시작</button>
+                </div>
+                <div id="grid-section">
+                    <div id="animal-grid">
+                        <!-- Animals will be injected here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="game-ui" class="hidden">
+            <div class="top-bar">
+                <div class="stat">플레이어: <span id="display-name">---</span></div>
+                <div class="stat">점수: <span id="score">0</span></div>
+            </div>
+            <div class="hint">WASD: 이동</div>
+        </div>
+    </div>
+    <script type="module" src="game.js"></script>
+</body>
+</html>
